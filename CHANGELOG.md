@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Allow ingress to the `http` port of the `kubescape` pod from the operator only.
+
 ### Removed
 
 - Remove the `kubescape` ServiceMonitor and the full compliance scan that each of its scrapes starts.
