@@ -56,7 +56,7 @@ kubescape-operator:  # @schema skipProperties: true; additionalProperties: true
       limits:
         ephemeral-storage: 4Gi
     serviceMonitor:
-      enabled: true
+      enabled: false
     # Do not report the cluster to the Kubescape version check service.
     skipUpdateCheck: true
     image:

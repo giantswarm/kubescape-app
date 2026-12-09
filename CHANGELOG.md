@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Remove the `kubescape` ServiceMonitor and the full compliance scan that each of its scrapes starts.
+
 ## [0.3.0] - 2026-11-26
 
 ### Added
