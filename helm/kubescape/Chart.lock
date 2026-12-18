@@ -7,6 +7,6 @@ dependencies:
   version: 0.0.0
 - name: kubescape-operator
   repository: ""
-  version: 1.42.0
-digest: sha256:f23e3fa07e8a03178a84947840158eeb73fc55a6e8cf6797e9c2bb80c5b5151e
-generated: "2026-11-16T14:55:12.519014245Z"
+  version: 1.43.0
+digest: sha256:b04a499a0008618c095936de0654871d8c68c2dbed8f4a7335dee84fa1927da5
+generated: "2026-12-18T00:00:23.28967091Z"
