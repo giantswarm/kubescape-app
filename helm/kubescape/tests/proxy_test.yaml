@@ -68,7 +68,7 @@ tests:
           path: spec.template.spec.containers[0].env
           content:
             name: no_proxy
-            value: kubescape,kubevuln,node-agent,operator,kubernetes.default.svc.*,127.0.0.1,.svc,.cluster.local
+            value: kubescape,kubevuln,node-agent,operator,kubernetes.default.svc.*,$(KUBERNETES_SERVICE_HOST),.svc,.cluster.local
       - notContains:
           path: spec.template.spec.containers[0].env
           content:

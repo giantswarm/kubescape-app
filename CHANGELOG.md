@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated `kubescape-operator` to upstream version `v1.43.0`.
+- The `no_proxy` list now exempts the API server through `$(KUBERNETES_SERVICE_HOST)`, which the kubelet resolves when the pod starts. Before, the chart looked up the `kubernetes` Service when rendering and fell back to `127.0.0.1`.
 
 ## [0.3.1] - 2026-12-16
 
