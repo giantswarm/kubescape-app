@@ -75,11 +75,11 @@ kubescape-operator:  # @schema skipProperties: true; additionalProperties: true
       policies.kyverno.io/inject-proxy-env: exclude
     # The operator's only routine external call is a daily report to the
     # Kubescape version check service, which it cannot make without a proxy.
-    # Upstream declares `env` as a map and ranges over its values, so this is
-    # a map too; a list works but makes Helm warn on every render.
+    # Upstream declares `env` as a list, so this is a list too; a map makes
+    # Helm warn on every render. Helm replaces lists instead of merging them:
+    # an override of `env` must repeat this entry to keep it.
     env:
-      skipUpdateCheck:
-        name: KS_SKIP_UPDATE_CHECK
+      - name: KS_SKIP_UPDATE_CHECK
         value: "true"
     resources:
       requests:
