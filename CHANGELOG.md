@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `kubescape-operator` to upstream version `v1.43.0`.
+- The `no_proxy` list now exempts the API server through `$(KUBERNETES_SERVICE_HOST)`, which the kubelet resolves when the pod starts. Before, the chart looked up the `kubernetes` Service when rendering and fell back to `127.0.0.1`.
+
 ## [0.3.1] - 2026-12-16
 
 ### Changed
@@ -22,9 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - All kubescape components, including the `node-agent` DaemonSet, tolerate the `kubernetes.io/arch=arm64:NoSchedule` taint of Giant Swarm arm64 node pools, set as the chart-wide `kubescape-operator.customScheduling.tolerations` default. Arm64 nodes now get runtime detection and node scans. If you set your own `tolerations` for a component or for `customScheduling`, include this toleration to keep arm64 support.
-
 - Document how Kubescape runs behind an HTTP egress proxy, the hosts it needs and the values to set, in `docs/proxy.md`.
-
 - Add optional operator-managed `node-agent` DaemonSets.
 
 ### Changed
@@ -35,7 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Start vulnerability scans on clusters where a Kyverno policy injects proxy settings into every pod. The operator calls `kubevuln` and `kubescape` by their bare Service names, which the injected `NO_PROXY` does not match, so it waited for `kubevuln` forever. The operator pod now carries the `policies.kyverno.io/inject-proxy-env: exclude` annotation.
-
 - Point the optional node-agent `sbom-scanner` sidecar at the Giant Swarm registry through `nodeAgent.sbomScanner.image`; the previous `kubevuln.sbomScanner.image` override was never read, so the sidecar pulled from `quay.io`.
 
 ## [0.2.1] - 2026-11-18
