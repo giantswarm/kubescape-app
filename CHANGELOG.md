@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Set the operator's `env` override as a list, matching the upstream default, so Helm no longer warns about a type mismatch on every render. An override of `operator.env` now replaces the list and must repeat `KS_SKIP_UPDATE_CHECK`.
+
 ## [0.4.0] - 2026-12-22
 
 ### Changed
