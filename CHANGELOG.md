@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-23
+
 ### Changed
 
 - Raise the `prometheus-exporter` resources to 100m/256Mi requests and 500m/512Mi limits (upstream: 10m/10Mi and 50m/100Mi). The upstream limits left it CPU-throttled and OOM-killed in a loop on some management clusters.
@@ -128,7 +130,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First release of the Kubescape app.
 
-[Unreleased]: https://github.com/giantswarm/kubescape-app/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/giantswarm/kubescape-app/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/giantswarm/kubescape-app/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/giantswarm/kubescape-app/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/giantswarm/kubescape-app/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/giantswarm/kubescape-app/compare/v0.2.1...v0.3.0
