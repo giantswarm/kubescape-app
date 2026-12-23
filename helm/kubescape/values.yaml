@@ -141,6 +141,16 @@ kubescape-operator:  # @schema skipProperties: true; additionalProperties: true
       kubernetes.io/arch: amd64
   prometheusExporter:
     enableWorkloadMetrics: true
+    # The exporter loads every scan summary into memory at startup. On management
+    # clusters the upstream 100Mi/50m left it throttled and OOM-killed in a loop.
+    # GOMEMLIMIT follows the memory limit (gomemlimitPercentage).
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
     image:
       repository: "gsoci.azurecr.io/giantswarm/kubescape-prometheus-exporter"
 
