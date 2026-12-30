@@ -65,6 +65,7 @@ data:
       "namespace": "{{ .Values.ksNamespace }}",
       "triggersecurityframework": {{ .Values.operator.triggerSecurityFramework }},
       "podScanGuardTime": "{{ .Values.operator.podScanGuardTime }}",
+      "containerProfileRescanInterval": "{{ .Values.operator.containerProfileRescanInterval }}",
       "excludeJsonPaths": {{- .Values.configurations.excludeJsonPaths | toJson }},
         {{- if .Values.operator.rulesUpdateConfig }}
       "rulesUpdateConfig": {
@@ -101,7 +102,8 @@ data:
           "bundleKey": {{ $tw.bundleKey | toJson }},
           "initImage": {{ default (printf "%s:%s" .Values.operator.image.repository (toString .Values.operator.image.tag)) $tw.initImage | toJson }},
           "nssInitImage": {{ default "" $tw.nssInitImage | toJson }},
-          "gatewayPort": {{ .Values.sandboxGateway.listenerPort | int }}
+          "gatewayPort": {{ .Values.sandboxGateway.listenerPort | int }},
+          "gatewayHandoffPort": {{ .Values.sandboxGateway.trustWebhook.handoffPort | int }}
         }
       },
       {{- end }}
