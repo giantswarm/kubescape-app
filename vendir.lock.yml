@@ -2,18 +2,18 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'chore(release): prepare kubescape-operator 1.43.0 (#1028)...'
-      sha: f4a82605d90917e8b0063edcc7cd1dc4dd773ec4
+      commitTitle: 'chore(release): prepare kubescape-operator 1.44.0 (SUB-9727) (#1142)...'
+      sha: 34d92a654deb2994ef3698b24cb27f2b5dd8c4ee
       tags:
-      - kubescape-operator-1.43.0
+      - kubescape-operator-1.44.0
     path: .
   path: helm/kubescape/charts/kubescape-operator
 - contents:
   - git:
-      commitTitle: 'chore(release): prepare kubescape-operator 1.43.0 (#1028)...'
-      sha: f4a82605d90917e8b0063edcc7cd1dc4dd773ec4
+      commitTitle: 'chore(release): prepare kubescape-operator 1.44.0 (SUB-9727) (#1142)...'
+      sha: 34d92a654deb2994ef3698b24cb27f2b5dd8c4ee
       tags:
-      - kubescape-operator-1.43.0
+      - kubescape-operator-1.44.0
     path: .
   path: helm/kubescape/charts/dependency_chart
 kind: LockConfig
